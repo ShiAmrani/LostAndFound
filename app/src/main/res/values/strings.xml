@@ -14,8 +14,10 @@
     <string name="status_returned">Returned</string>
     <string name="status_not_returned">Not returned</string>
     <string name="edit">EDIT</string>
-    <string name="back">Back</string>
     <string name="new_item_title">New item</string>
     <string name="edit_item_title">Edit item</string>
-    <string name="todo_screen">TODO: Shira builds this screen on a2-add-and-edit.</string>
+    <string name="cancel">CANCEL</string>
+    <string name="save">SAVE</string>
+    <string name="delete">DELETE</string>
+    <string name="title_and_id_required">Title and ID are required.</string>
 </resources>

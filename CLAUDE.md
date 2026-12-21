@@ -22,6 +22,7 @@ Read `SPEC.md` first. The assignment brief wins if anything disagrees.
 - Keep code simple: both of us must explain every line without the agent.
 - Never commit secrets: `google-services.json`, keystores, `local.properties`, video files.
 - Do not push, tag, or change git history without asking.
+- A checkbox with a text label is one toggleable row: tapping the label also changes it. (log 1)
 
 ## Commands
 - `./gradlew assembleDebug`
