@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lost &amp; Found</string>
+    <string name="add_item">Add item</string>
+    <string name="item_picture">Item picture</string>
+    <string name="item_id">ID: %1$s</string>
+    <string name="returned">Returned</string>
+    <string name="details_title">Item details</string>
+    <string name="label_title">Title</string>
+    <string name="label_id">ID</string>
+    <string name="label_phone">Contact phone</string>
+    <string name="label_location">Location</string>
+    <string name="label_status">Status</string>
+    <string name="status_returned">Returned</string>
+    <string name="status_not_returned">Not returned</string>
+    <string name="edit">EDIT</string>
+    <string name="back">Back</string>
+    <string name="new_item_title">New item</string>
+    <string name="edit_item_title">Edit item</string>
+    <string name="todo_screen">TODO: Shira builds this screen on a2-add-and-edit.</string>
 </resources>
