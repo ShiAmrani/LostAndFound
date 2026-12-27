@@ -14,6 +14,7 @@ class NewItemActivity : ComponentActivity() {
                 ItemFormScreen(
                     screenTitle = R.string.new_item_title,
                     item = null,
+                    isIdTaken = { id -> ItemRepository.isIdTaken(id) },
                     onCancel = { finish() },
                     onSave = { title, id, phone, location, isReturned ->
                         ItemRepository.add(title, id, phone, location, isReturned)

@@ -28,6 +28,7 @@ class EditItemActivity : ComponentActivity() {
                     ItemFormScreen(
                         screenTitle = R.string.edit_item_title,
                         item = current,
+                        isIdTaken = { id -> ItemRepository.isIdTaken(id, exceptInternalId = internalId) },
                         onCancel = { finish() },
                         onSave = { title, id, phone, location, isReturned ->
                             // Update by the internal key, so a new visible id

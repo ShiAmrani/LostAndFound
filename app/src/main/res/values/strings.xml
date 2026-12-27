@@ -20,4 +20,5 @@
     <string name="save">SAVE</string>
     <string name="delete">DELETE</string>
     <string name="title_and_id_required">Title and ID are required.</string>
+    <string name="id_already_exists">This ID already exists.</string>
 </resources>

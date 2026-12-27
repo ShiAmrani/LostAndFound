@@ -40,6 +40,7 @@ import com.colman.lostandfound.model.LostItem
 /**
  * The form used by both New item and Edit item.
  * [item] is null for a new item; for Edit it fills the fields with the current values.
+ * [isIdTaken] says if another item already has the typed id; then SAVE is disabled.
  * [onDelete] is null on New item, so the DELETE button is shown only on Edit.
  * The fields use rememberSaveable, so typed text survives rotation.
  */
@@ -48,6 +49,7 @@ import com.colman.lostandfound.model.LostItem
 fun ItemFormScreen(
     @StringRes screenTitle: Int,
     item: LostItem?,
+    isIdTaken: (String) -> Boolean,
     onCancel: () -> Unit,
     onSave: (title: String, id: String, phone: String, location: String, isReturned: Boolean) -> Unit,
     onDelete: (() -> Unit)? = null
@@ -59,7 +61,9 @@ fun ItemFormScreen(
     var isReturned by rememberSaveable { mutableStateOf(item?.isReturned ?: false) }
 
     // An item without a title or an id would show an empty row in the list.
-    val canSave = title.isNotBlank() && id.isNotBlank()
+    val hasTitleAndId = title.isNotBlank() && id.isNotBlank()
+    // Trimmed, because SAVE trims too: "A-101 " is the same id as "A-101".
+    val idTaken = isIdTaken(id.trim())
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(screenTitle)) }) }
@@ -81,7 +85,12 @@ fun ItemFormScreen(
                     .align(Alignment.CenterHorizontally)
             )
             FormField(R.string.label_title, title, { title = it })
-            FormField(R.string.label_id, id, { id = it })
+            FormField(
+                R.string.label_id,
+                id,
+                { id = it },
+                error = if (idTaken) R.string.id_already_exists else null
+            )
             FormField(R.string.label_phone, phone, { phone = it }, KeyboardType.Phone)
             FormField(R.string.label_location, location, { location = it })
             // The whole row is one checkbox, so tapping the label also changes it.
@@ -94,7 +103,7 @@ fun ItemFormScreen(
                 Checkbox(checked = isReturned, onCheckedChange = null)
                 Text(stringResource(R.string.returned), modifier = Modifier.padding(start = 8.dp))
             }
-            if (!canSave) {
+            if (!hasTitleAndId) {
                 Text(
                     stringResource(R.string.title_and_id_required),
                     color = MaterialTheme.colorScheme.error,
@@ -105,7 +114,7 @@ fun ItemFormScreen(
             // a narrow phone with a large font.
             Button(
                 onClick = { onSave(title.trim(), id.trim(), phone.trim(), location.trim(), isReturned) },
-                enabled = canSave,
+                enabled = hasTitleAndId && !idTaken,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.save))
@@ -134,12 +143,15 @@ private fun FormField(
     @StringRes label: Int,
     value: String,
     onValueChange: (String) -> Unit,
-    keyboardType: KeyboardType = KeyboardType.Text
+    keyboardType: KeyboardType = KeyboardType.Text,
+    @StringRes error: Int? = null
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(stringResource(label)) },
+        isError = error != null,
+        supportingText = error?.let { { Text(stringResource(it)) } },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         modifier = Modifier.fillMaxWidth()

@@ -45,6 +45,28 @@ class ItemRepositoryTest {
     }
 
     @Test
+    fun isIdTaken_newItem_onlyForAnExistingId() {
+        ItemRepository.add("Bag", "DUP-1", "", "", false)
+        assertTrue(ItemRepository.isIdTaken("DUP-1"))
+        assertFalse(ItemRepository.isIdTaken("DUP-2"))
+    }
+
+    @Test
+    fun isIdTaken_edit_allowsOwnIdButNotAnother() {
+        val first = ItemRepository.add("Hat", "EDIT-1", "", "", false)
+        ItemRepository.add("Coat", "EDIT-2", "", "", false)
+        assertFalse(ItemRepository.isIdTaken("EDIT-1", exceptInternalId = first.internalId))
+        assertTrue(ItemRepository.isIdTaken("EDIT-2", exceptInternalId = first.internalId))
+    }
+
+    @Test
+    fun isIdTaken_afterDelete_idIsFree() {
+        val item = ItemRepository.add("Book", "DEL-1", "", "", false)
+        ItemRepository.delete(item.internalId)
+        assertFalse(ItemRepository.isIdTaken("DEL-1"))
+    }
+
+    @Test
     fun delete_removesItem() {
         val item = newItem()
         assertTrue(ItemRepository.delete(item.internalId))
