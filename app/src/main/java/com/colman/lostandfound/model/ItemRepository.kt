@@ -23,6 +23,13 @@ object ItemRepository {
     fun getByInternalId(internalId: Long): LostItem? =
         items.find { it.internalId == internalId }
 
+    /**
+     * True if another item already has this visible id.
+     * [exceptInternalId] is the item being edited, so it can keep its own id.
+     */
+    fun isIdTaken(id: String, exceptInternalId: Long? = null): Boolean =
+        items.any { it.id == id && it.internalId != exceptInternalId }
+
     fun add(title: String, id: String, phone: String, location: String, isReturned: Boolean): LostItem {
         val item = LostItem(nextInternalId, id, title, phone, location, isReturned)
         nextInternalId++
